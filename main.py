@@ -15,6 +15,7 @@ def main() -> None:
     # Gate re-check at write time: single line within the character cap,
     # so a future edit to LINE fails loudly instead of shipping invalid.
     assert len(entry) <= MAX_CHARS and entry == entry.strip()
+    assert "\n" not in entry  # one line only, per the bounty gate
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(entry + "\n")
